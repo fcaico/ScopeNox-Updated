@@ -212,17 +212,6 @@
 							<onclick>Skin.ToggleSetting(lowermainmenu)</onclick>
 							<texturenofocus border="1">separator5.png</texturenofocus>
 						</control>
-						<control type="button" id="122">
-							<width>1316</width>
-							<height>60</height>
-							<textoffsetx>30</textoffsetx>
-							<font>font15</font>
-							<label>Recently added widget vertical offset</label>
-							<label2>[COLOR themecolor]$VAR[HomeWidgetVerticalOffsetVar][/COLOR]</label2>
-							<onclick>$VAR[HomeWidgetVerticalOffsetClickVar]</onclick>
-							<visible>!String.StartsWith(Skin.String(HomeMenuStyle),dock)</visible>
-							<texturenofocus border="1">separator5.png</texturenofocus>
-						</control>
 						<control type="radiobutton" id="106">
 							<width>1316</width>
 							<height>60</height>

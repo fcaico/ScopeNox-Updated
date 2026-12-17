@@ -8,9 +8,9 @@
 			<animation effect="slide" tween="cubic" time="720" end="0,-800" start="0,0">WindowClose</animation>
 			<include>VisibleFadeAnimation</include>
 			<depth>MaxDepth</depth>
-			<animation effect="slide" end="0,338" time="320" tween="cubic" easing="inout" condition="Skin.HasSetting(lowermainmenu)">Conditional</animation>
-			<animation effect="slide" end="0,350" time="0" condition="String.IsEqual(Skin.String(HomeWidgetVerticalOffset),350)">Conditional</animation>
-			<animation effect="slide" end="0,-300" time="0" condition="String.IsEqual(Skin.String(HomeWidgetVerticalOffset),-300)">Conditional</animation>
+			<animation effect="slide" end="0,50" time="0" condition="!String.StartsWith(Skin.String(HomeMenuStyle),dock) + Skin.HasSetting(lowermainmenu)">Conditional</animation>
+			<animation effect="slide" end="0,350" time="0" condition="!String.StartsWith(Skin.String(HomeMenuStyle),dock) + !Skin.HasSetting(lowermainmenu)">Conditional</animation>
+			<animation effect="slide" end="0,50" time="0" condition="String.StartsWith(Skin.String(HomeMenuStyle),dock)">Conditional</animation>
 			<include content="HomeWidgetItem">
 				<param name="visible" value="String.IsEmpty(Window(Home).Property(HomeWidget))" />
 				<param name="animationStart" value="180" />
@@ -219,9 +219,9 @@
 			<top>110</top>
 			<animation effect="slide" tween="cubic" time="720" start="0,-1080" end="0,0">WindowOpen</animation>
 			<animation effect="slide" tween="cubic" time="720" end="0,-1080" start="0,0">WindowClose</animation>
-			<animation effect="slide" end="0,338" time="320" tween="cubic" easing="inout" condition="Skin.HasSetting(lowermainmenu)">Conditional</animation>
-			<animation effect="slide" end="0,350" time="0" condition="String.IsEqual(Skin.String(HomeWidgetVerticalOffset),350)">Conditional</animation>
-			<animation effect="slide" end="0,-300" time="0" condition="String.IsEqual(Skin.String(HomeWidgetVerticalOffset),-300)">Conditional</animation>
+			<animation effect="slide" end="0,50" time="0" condition="!String.StartsWith(Skin.String(HomeMenuStyle),dock) + Skin.HasSetting(lowermainmenu)">Conditional</animation>
+			<animation effect="slide" end="0,350" time="0" condition="!String.StartsWith(Skin.String(HomeMenuStyle),dock) + !Skin.HasSetting(lowermainmenu)">Conditional</animation>
+			<animation effect="slide" end="0,50" time="0" condition="String.StartsWith(Skin.String(HomeMenuStyle),dock)">Conditional</animation>
 			<visible>[String.IsEqual(Container(9000).ListItem.Property(WidgetType),13) | String.IsEqual(Container(9000).ListItem.Property(WidgetType),1) | String.IsEqual(Container(9000).ListItem.Property(WidgetType),2) | String.IsEqual(Container(9000).ListItem.Property(WidgetType),4) | String.IsEqual(Container(9000).ListItem.Property(WidgetType),5)]</visible>
 			<include>VisibleFadeAnimation</include>
 			<control type="group">

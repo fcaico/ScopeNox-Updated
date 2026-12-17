@@ -538,18 +538,6 @@
 		<value condition="Skin.HasSetting(lowermainmenu)">$LOCALIZE[418]</value>
 		<value>$LOCALIZE[571]</value>
 	</variable>
-	<variable name="HomeWidgetVerticalOffsetVar">
-		<value condition="String.IsEqual(Skin.String(HomeWidgetVerticalOffset),-300)">Up 300 px</value>
-		<value condition="String.IsEqual(Skin.String(HomeWidgetVerticalOffset),350)">Down 350 px</value>
-		<value>Default (0 px)</value>
-	</variable>
-	<variable name="HomeWidgetVerticalOffsetClickVar">
-		<value condition="String.IsEmpty(Skin.String(HomeWidgetVerticalOffset))">Skin.SetString(HomeWidgetVerticalOffset,-300)</value>
-		<value condition="String.IsEqual(Skin.String(HomeWidgetVerticalOffset),-300)">Skin.SetString(HomeWidgetVerticalOffset,0)</value>
-		<value condition="String.IsEqual(Skin.String(HomeWidgetVerticalOffset),0)">Skin.SetString(HomeWidgetVerticalOffset,350)</value>
-		<value condition="String.IsEqual(Skin.String(HomeWidgetVerticalOffset),350)">Skin.SetString(HomeWidgetVerticalOffset,-300)</value>
-		<value>Skin.SetString(HomeWidgetVerticalOffset,-300)</value>
-	</variable>
 	<variable name="scopeFormat235Var">
 		<value condition="Skin.HasSetting(scopeFormat235)">2.35</value>
 		<value>2.40</value>
