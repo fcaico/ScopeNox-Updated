@@ -104,14 +104,14 @@
 				<top>190</top>
 				<width>1300</width>
 				<height>703</height>
-				<onleft condition="Control.IsVisible(60)">60</onleft>
-				<onleft condition="!Control.IsVisible(60)">SetProperty(MediaMenu,True,home)</onleft>
-				<onleft condition="!Control.IsVisible(60)">SetFocus(9050)</onleft>
+				<onleft condition="Control.IsVisible(5160)">SetFocus(5160)</onleft>
+				<onleft condition="!Control.IsVisible(5160)">SetProperty(MediaMenu,True,home)</onleft>
+				<onleft condition="!Control.IsVisible(5160)">SetFocus(9050)</onleft>
 				<!-- Only works if ParentFolder item is disabled -->
 				<onright>SetFocus(51,$INFO[Container(51).CurrentItem],absolute)</onright>
 				<onup>51</onup>
 				<ondown>51</ondown>
-				<pagecontrol>60</pagecontrol>
+				<pagecontrol>5160</pagecontrol>
 				<preloaditems>2</preloaditems>
 				<viewtype label="InfoWall">icon</viewtype>
 				<scrolltime tween="quadratic" easing="out">300</scrolltime>
@@ -174,21 +174,23 @@
 					</include>
 				</focusedlayout>
 			</control>
-			<control type="scrollbar" id="60">
+			<!-- Use a dedicated id so paging and directional navigation resolve this scrollbar. -->
+			<control type="scrollbar" id="5160">
 				<left>18</left>
 				<top>190</top>
 				<width>9</width>
 				<height>710</height>
-				<onright>50</onright>
+				<onright>51</onright>
 				<onleft>SetProperty(MediaMenu,True,home)</onleft>
-				<onleft>SetFocus(9050)</onleft>
-				<ondown>60</ondown>
-				<onup>60</onup>
+				<onleft>9050</onleft>
+				<ondown>5160</ondown>
+				<onup>5160</onup>
 				<showonepage>false</showonepage>
+				<orientation>vertical</orientation>
 				<texturesliderbackground />
 				<texturesliderbar colordiffuse="55ffffff" border="1">scrollbar/texturesliderbar2.png</texturesliderbar>
 				<texturesliderbarfocus border="1">scrollbar/texturesliderbar2.png</texturesliderbarfocus>
-				<animation effect="fade" start="100" end="0" time="500" delay="500" condition="!Control.HasFocus(60) + !Container.Scrolling">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="500" delay="500" condition="!Control.HasFocus(5160) + !Container.Scrolling">Conditional</animation>
 			</control>
 			<control type="group">
 				<left>1275</left>
