@@ -120,6 +120,11 @@
 						<visible>Container.Content(tvshows) | Container.Content(movies)</visible>
 					</item>
 					<item>
+						<label>$LOCALIZE[20021]</label>
+						<onclick>Container.SetViewMode(511)</onclick>
+						<visible>Window.IsActive(videos) + $EXP[VideoPosterContent]</visible>
+					</item>
+					<item>
 						<label>InfoWall</label>
 						<onclick>Container.SetViewMode(51)</onclick>
 						<visible>Window.IsActive(music) | Window.IsActive(addonbrowser) | Window.IsActive(programs)</visible>

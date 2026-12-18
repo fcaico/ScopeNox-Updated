@@ -2,7 +2,7 @@
 <window>
 	<defaultcontrol always="true">50</defaultcontrol>
 	<allowoverlay>true</allowoverlay>
-	<views>50,51,52,53,55,56,57,58,59,500,501,502,503,510</views>
+	<views>50,51,52,53,55,56,57,58,59,500,501,502,503,510,511</views>
 	<menucontrol>9051</menucontrol>
 	<onload>SetProperty(Window.HasSettings,True,Home)</onload>
 	<onload>ClearProperty(MediaMenu,Home)</onload>
@@ -86,6 +86,8 @@
 				<include>View_503_Wall</include>
 				<!-- view id = 510 -->
 				<include>Video_510_BigList</include>
+				<!-- view id = 511 -->
+				<include>VideoPosterView</include>
 			</control>
 			<!-- Control group for everything but VideoList -->
 			<control type="group">

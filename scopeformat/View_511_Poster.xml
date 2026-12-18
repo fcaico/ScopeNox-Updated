@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<expression name="VideoPosterContent">Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(sets)</expression>
+	<include name="VideoPosterView">
+		<control type="group">
+			<visible>Control.IsVisible(511) + !Window.IsActive(addoninformation)</visible>
+			<include>ViewAnimation</include>
+			<!-- Keep the whole panel inside the centered 2.40:1 safe band (y=140–940).
+			     MyVideoNav applies the projector-alignment shift to this view. -->
+			<left>36</left>
+			<top>174</top>
+			<control type="image">
+				<width>1848</width>
+				<height>736</height>
+				<texture border="40">listpanel_back.png</texture>
+			</control>
+			<control type="image">
+				<left>36</left>
+				<top>41</top>
+				<width>436</width>
+				<height>654</height>
+				<aspectratio>keep</aspectratio>
+				<texture background="true">$VAR[PosterThumb]</texture>
+				<bordertexture border="2">thumbs/panel_border3.png</bordertexture>
+				<bordersize>2</bordersize>
+				<fadetime>200</fadetime>
+			</control>
+			<control type="fixedlist" id="511">
+				<left>518</left>
+				<top>41</top>
+				<width>1290</width>
+				<height>340</height>
+				<orientation>horizontal</orientation>
+				<focusposition>0</focusposition>
+				<onleft>511</onleft>
+				<onright>511</onright>
+				<onup>SetProperty(MediaMenu,True,home)</onup>
+				<onup>9050</onup>
+				<ondown condition="Integer.IsGreater(Container(511).NumPages,1)">SetFocus(5110)</ondown>
+				<pagecontrol>5110</pagecontrol>
+				<preloaditems>1</preloaditems>
+				<scrolltime tween="quadratic" easing="out">300</scrolltime>
+				<viewtype label="20021">icon</viewtype>
+				<visible>$EXP[VideoPosterContent]</visible>
+				<itemlayout width="258" height="340">
+					<include content="InfoWallPoster">
+						<param name="w" value="224" />
+						<param name="h" value="336" />
+						<param name="overlay_left" value="170" />
+						<param name="overlay_size" value="54" />
+						<param name="icon_offset" value="14" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="258" height="340">
+					<include content="InfoWallPosterFocused">
+						<param name="w" value="224" />
+						<param name="h" value="336" />
+						<param name="overlay_left" value="170" />
+						<param name="overlay_size" value="54" />
+						<param name="icon_offset" value="14" />
+					</include>
+				</focusedlayout>
+			</control>
+			<control type="scrollbar" id="5110">
+				<left>518</left>
+				<top>395</top>
+				<width>1256</width>
+				<height>10</height>
+				<orientation>horizontal</orientation>
+				<showonepage>false</showonepage>
+				<visible allowhiddenfocus="true">Control.HasFocus(5110)</visible>
+				<onup>511</onup>
+				<ondown>noop</ondown>
+				<texturesliderbackground />
+				<texturesliderbar border="6,0,6,0">scrollbar/texturesliderbar_hor.png</texturesliderbar>
+				<texturesliderbarfocus border="6,0,6,0">scrollbar/texturesliderbarfocus_hor.png</texturesliderbarfocus>
+			</control>
+			<control type="group">
+				<left>518</left>
+				<top>424</top>
+				<control type="label">
+					<width>1256</width>
+					<height>52</height>
+					<font>font16_title_bold</font>
+					<scroll>true</scroll>
+					<label>$VAR[FloorLabelVar]</label>
+				</control>
+				<control type="label">
+					<top>54</top>
+					<width>1256</width>
+					<height>36</height>
+					<font>font13_title</font>
+					<textcolor>grey2</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[FloorSubLabelVar]</label>
+				</control>
+				<control type="textbox">
+					<top>102</top>
+					<width>1256</width>
+					<height>169</height>
+					<font>font13</font>
+					<textcolor>grey2</textcolor>
+					<autoscroll time="3000" delay="5000" repeat="5000">Skin.HasSetting(Enable.AutoScroll) + Control.HasFocus(511)</autoscroll>
+					<label>$VAR[VideoPlotVar]</label>
+					<visible>!ListItem.IsParentFolder</visible>
+				</control>
+			</control>
+		</control>
+	</include>
+</includes>
